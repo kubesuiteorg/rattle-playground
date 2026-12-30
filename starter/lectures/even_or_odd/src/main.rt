@@ -1,0 +1,15 @@
+#![dialect(Rust)]
+
+fn is_even(n: u32) -> bool {
+    n % 2 == 0
+}
+
+fn main() {
+    for n in [4, 7] {
+        if is_even(n) {
+            println!("{} is even", n);
+        } else {
+            println!("{} is odd", n);
+        }
+    }
+}

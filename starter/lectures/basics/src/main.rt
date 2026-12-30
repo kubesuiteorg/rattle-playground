@@ -1,0 +1,39 @@
+#![dialect(Rust)]
+
+struct Point {
+    x: u32,
+    y: u32,
+}
+
+enum Shape {
+    Square(u32),
+    Rectangle(u32, u32),
+}
+
+fn area(s: Shape) -> u32 {
+    match s {
+        Shape::Square(a) => a * a,
+        Shape::Rectangle(w, h) => w * h,
+    }
+}
+
+fn main() {
+    // variables and mutation
+    let mut total: u32 = 0;
+    let mut i: u32 = 1;
+
+    // loop
+    while i <= 5 {
+        total += i;
+        i += 1;
+    }
+    println!("sum 1..5 = {}", total);
+
+    // struct
+    let p = Point { x: 3, y: 4 };
+    println!("point = ({}, {})", p.x, p.y);
+
+    // enum and match
+    println!("square = {}", area(Shape::Square(3)));
+    println!("rectangle = {}", area(Shape::Rectangle(2, 5)));
+}
